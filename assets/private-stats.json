@@ -1,0 +1,27 @@
+{
+  "commits": 2606,
+  "repos": 52,
+  "langs": [
+    [
+      "TypeScript",
+      1480
+    ],
+    [
+      "JavaScript",
+      1117
+    ],
+    [
+      "Python",
+      7
+    ],
+    [
+      "CSS",
+      1
+    ],
+    [
+      "Kotlin",
+      1
+    ]
+  ],
+  "asof": "2026-11-28"
+}

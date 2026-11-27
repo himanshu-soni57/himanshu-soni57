@@ -45,7 +45,7 @@ def gql(query, **variables):
 def collect():
     year = gql(
         """query($u:String!){ user(login:$u){ createdAt contributionsCollection{
-          totalCommitContributions totalRepositoriesWithContributedCommits
+          totalCommitContributions totalRepositoriesWithContributedCommits restrictedContributionsCount
           contributionCalendar{ totalContributions weeks{ contributionDays{ date contributionCount weekday } } }
           commitContributionsByRepository(maxRepositories:100){
             repository{ primaryLanguage{ name } } contributions{ totalCount } } } } }""",
@@ -84,6 +84,7 @@ def collect():
     week_start = [w["contributionDays"][0]["date"] for w in cc["contributionCalendar"]["weeks"]]
 
     return {
+        "restricted": cc["restrictedContributionsCount"],
         "contrib": cc["contributionCalendar"]["totalContributions"],
         "commits": cc["totalCommitContributions"],
         "repos": cc["totalRepositoriesWithContributedCommits"],
@@ -169,8 +170,8 @@ def header():
 def numbers(s):
     items = [
         (fmt(s["contrib"]), "contributions", "last 12 months"),
-        (fmt(s["commits"]), "commits", "last 12 months"),
-        (str(s["repos"]), "repositories", "committed to, last 12 months"),
+        (fmt(s["commits"]), "commits", "last 12 months" + s["asof_note"]),
+        (str(s["repos"]), "repositories", "committed to" + (s["asof_note"] or ", last 12 months")),
         (str(s["active"]), "active days", "in the last 12 months"),
         (fmt(s["all_time"]), "contributions", f"since joining, {s['joined']:%b %Y}"),
         (f'{s["longest"]} days', "longest streak", "something shipped every day"),
@@ -278,7 +279,7 @@ def rhythm(s):
     langs = [(k, n) for k, n in s["langs"] if n / total >= 0.01][:4]
     colors = [LIME, PINK, "#7cc4ff", "#ffb347"]
     body.append(f'<text x="40" y="52" font-family="{SANS}" font-size="22" font-weight="800" fill="{TEXT}">What I commit in</text>')
-    body.append(f'<text x="40" y="74" font-family="{MONO}" font-size="13" fill="{MUTED}">share of my commits, last 12 months</text>')
+    body.append(f'<text x="40" y="74" font-family="{MONO}" font-size="13" fill="{MUTED}">share of my commits, last 12 months{s["asof_note"]}</text>')
     tw = 480
     for i, (k, n) in enumerate(langs):
         y = 110 + i * 46
@@ -333,8 +334,31 @@ def footer():
                f'<g clip-path="url(#box)"><rect width="{w}" height="{h}" fill="{BG}"/>{"".join(body)}</g>', "himanshusoni.dev")
 
 
+def merge_private(s):
+    """Commit counts, repo count and languages need a token that can see the private repos.
+
+    A full token (restrictedContributionsCount == 0) refreshes the cache. The daily Action only has
+    GITHUB_TOKEN, so it reuses the cached numbers and the cards say how old they are.
+    Calendar numbers (contributions, streaks, weekdays, the weekly chart) stay live either way,
+    because the profile shares private contribution counts.
+    """
+    cache = OUT / "private-stats.json"
+    if s["restricted"] == 0:
+        cache.write_text(json.dumps({"commits": s["commits"], "repos": s["repos"], "langs": s["langs"],
+                                     "asof": dt.date.today().isoformat()}, indent=2) + "\n")
+        s["asof_note"] = ""
+    elif cache.exists():
+        c = json.loads(cache.read_text())
+        s.update(commits=c["commits"], repos=c["repos"], langs=c["langs"])
+        s["asof_note"] = f" (as of {dt.date.fromisoformat(c['asof']):%b %Y})"
+    else:
+        raise SystemExit("token cannot see private repos and there is no private-stats.json yet")
+
+
 def main():
     s = collect()
+    OUT.mkdir(exist_ok=True)
+    merge_private(s)
     OUT.mkdir(exist_ok=True)
     (OUT / "header.svg").write_text(header())
     (OUT / "numbers.svg").write_text(numbers(s))

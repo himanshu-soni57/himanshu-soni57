@@ -1,0 +1,25 @@
+name: Refresh README cards
+
+on:
+  schedule:
+    - cron: "30 0 * * *" # 06:00 IST daily
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  refresh:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build cards
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/gen.py
+      - name: Commit if changed
+        run: |
+          git add assets
+          if git diff --cached --quiet; then echo "no changes"; exit 0; fi
+          git -c user.name="Himanshu Soni" -c user.email="156170102+himanshu-soni57@users.noreply.github.com" commit -m "Refresh README cards"
+          git push
