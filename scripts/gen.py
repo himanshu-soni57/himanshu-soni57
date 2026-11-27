@@ -228,7 +228,7 @@ def activity(s):
     px, py = pts[pi]
 
     css = ["@keyframes draw{to{stroke-dashoffset:0}}",
-           ".ln{stroke-dasharray:4000;stroke-dashoffset:4000;animation:draw 3.2s ease-out forwards}",
+           ".ln{stroke-dasharray:1;stroke-dashoffset:1;animation:draw 3.2s ease-out forwards}",
            "@keyframes fill{from{opacity:0}to{opacity:1}}.ar{opacity:0;animation:fill 1.6s ease-out 1s forwards}",
            "@keyframes pulse{0%{r:5;opacity:1}100%{r:20;opacity:0}}.pl{animation:pulse 1.8s ease-out infinite}"]
     c1, p1 = wave(w, base - 6, 5, 160, base + 2, LIME, 0.12, 5)
@@ -255,7 +255,7 @@ def activity(s):
         f'{fmt(s["contrib"])} total</text>',
         *[f'<line x1="{left}" x2="{right}" y1="{y:.0f}" y2="{y:.0f}" stroke="{LINE}"/>' for y in (top, (top + base) / 2, base)],
         f'<g class="ar"><path d="{area}" fill="url(#g)"/><g clip-path="url(#area)">{p2}{p1}</g></g>',
-        f'<path class="ln" d="{line}" fill="none" stroke="{LIME}" stroke-width="2.5" stroke-linejoin="round"/>',
+        f'<path class="ln" pathLength="1" d="{line}" fill="none" stroke="{LIME}" stroke-width="2.5" stroke-linejoin="round"/>',
         f'<circle class="pl" cx="{px:.1f}" cy="{py:.1f}" r="5" fill="none" stroke="{PINK}" stroke-width="2"/>',
         f'<circle cx="{px:.1f}" cy="{py:.1f}" r="4.5" fill="{PINK}"/>',
         f'<text x="{min(px, right - 150) - 10:.0f}" y="{py - 14:.0f}" text-anchor="end" font-family="{MONO}" font-size="13" '
