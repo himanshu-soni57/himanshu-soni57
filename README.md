@@ -1,8 +1,8 @@
 <div align="center">
 
-<img src="./assets/header.svg" width="100%" alt="Himanshu Soni, full-stack engineer" />
+<img src="./assets/header.svg" width="100%" alt="Himanshu Soni, MERN stack developer" />
 
-<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=D4FF24&center=true&vCenter=true&width=720&lines=Real-time+backends+on+Bun+%2B+Elysia.js;E-commerce+stores+with+real+orders+and+Razorpay;Admin+panels+that+run+whole+businesses+(15%2B+shipped);16+production+apps+on+a+server+I+run+myself" alt="What I build" /></a>
+<a href="https://git.io/typing-svg"><img src="https://readme-typing-svg.demolab.com?font=JetBrains+Mono&weight=500&size=18&duration=2800&pause=900&color=D4FF24&center=true&vCenter=true&width=720&lines=MERN+stack%3A+MongoDB+%C2%B7+Express+%C2%B7+React+%C2%B7+Node.js;Shipping+daily+with+GitHub+Copilot%2C+Claude+Code+and+Cursor;Real-time+backends+on+Bun+%2B+Elysia.js;E-commerce+stores+with+real+orders+and+Razorpay;Admin+panels+that+run+whole+businesses+(15%2B+shipped);16+production+apps+on+a+server+I+run+myself" alt="What I build" /></a>
 
 <a href="https://himanshusoni.dev"><img src="https://img.shields.io/badge/Portfolio-himanshusoni.dev-d4ff24?style=for-the-badge&labelColor=030407" /></a>
 <a href="https://www.linkedin.com/in/himanshu-soni57"><img src="https://img.shields.io/badge/LinkedIn-himanshu--soni57-d4ff24?style=for-the-badge&logo=linkedin&logoColor=d4ff24&labelColor=030407" /></a>
@@ -12,7 +12,7 @@
 
 ### Now
 
-Full Stack Engineer at **Qubitron Labs** (2025 – Present). I build the Bun + Elysia.js backend of a high-concurrency real-time platform: WebSockets, PostgreSQL, Redis and ClickHouse. I also build the admin panels that run the company's products. Outside work I build for a few clients and run every app on my own server.
+MERN stack developer, currently Full Stack Engineer at **Qubitron Labs** (2025 – Present). I build the Bun + Elysia.js backend of a high-concurrency real-time platform: WebSockets, PostgreSQL, Redis and ClickHouse. I also build the admin panels that run the company's products. Outside work I build MERN apps for a few clients and run every app on my own server. I ship with AI copilots every day: GitHub Copilot, Claude Code and Cursor.
 
 Most of my work lives in private repos, so the cards below are drawn from my full GitHub contribution data, not just public repos.
 
@@ -34,10 +34,14 @@ Case studies with screenshots: **[himanshusoni.dev](https://himanshusoni.dev)**
 
 ### Stack
 
-<img src="https://skillicons.dev/icons?i=nodejs,bun,express,ts,js,react,nextjs,tailwind&theme=dark" /><br/>
-<img src="https://skillicons.dev/icons?i=postgres,mongodb,mysql,redis,nginx,docker,linux,githubactions,cloudflare,figma&theme=dark" />
+<img src="https://skillicons.dev/icons?i=mongodb,express,react,nodejs,bun,ts,js,nextjs,tailwind&theme=dark" /><br/>
+<img src="https://skillicons.dev/icons?i=postgres,mysql,redis,nginx,docker,linux,githubactions,cloudflare,figma&theme=dark" />
 
-Elysia.js · Drizzle ORM · WebSockets / Socket.IO · ClickHouse · PM2 · Razorpay · Expo
+Elysia.js · Mongoose · Drizzle ORM · WebSockets / Socket.IO · ClickHouse · PM2 · Razorpay · Expo
+
+**AI copilots**
+
+<img src="https://img.shields.io/badge/GitHub_Copilot-030407?style=for-the-badge&logo=githubcopilot&logoColor=d4ff24" /> <img src="https://img.shields.io/badge/Claude_Code-030407?style=for-the-badge&logo=claude&logoColor=d4ff24" /> <img src="https://img.shields.io/badge/Cursor-030407?style=for-the-badge&logo=cursor&logoColor=d4ff24" />
 
 <img src="./assets/footer.svg" width="100%" alt="himanshusoni.dev" />
 

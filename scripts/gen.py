@@ -160,11 +160,11 @@ def header():
     body.append(f'<text x="44" y="52" font-family="{MONO}" font-size="16" fill="{LIME}">~/himanshu-soni57'
                 f'<tspan fill="{MUTED}"> $ whoami</tspan><tspan class="cur" fill="{LIME}"> _</tspan></text>')
     body.append(f'<text class="rise" x="600" y="248" text-anchor="middle" font-family="{MONO}" font-size="19" fill="{TEXT}">'
-                f'full-stack engineer <tspan fill="{LIME}">·</tspan> jaipur, india <tspan fill="{LIME}">·</tspan> '
-                f'bun / elysia / postgres</text>')
+                f'mern stack developer <tspan fill="{LIME}">·</tspan> jaipur, india <tspan fill="{LIME}">·</tspan> '
+                f'mongo / express / react / node</text>')
     bg = f'<rect width="{w}" height="{h}" rx="18" fill="{BG}"/>'
     return svg(w, h, "".join(css), f'<clipPath id="box"><rect width="{w}" height="{h}" rx="18"/></clipPath>'
-               f'<g clip-path="url(#box)">{bg}{"".join(body)}</g>', "Himanshu Soni, full-stack engineer")
+               f'<g clip-path="url(#box)">{bg}{"".join(body)}</g>', "Himanshu Soni, MERN stack developer")
 
 
 def numbers(s):
